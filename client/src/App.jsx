@@ -14,7 +14,7 @@ function App() {
   return (
     <ThemeProvider theme={theme}>
       <CssBaseline />
-      {/* TopNav is also rendered inside Dashboard for consistent spacing; we add it globally to show auth links on other routes */}
+      
       <TopNav />
       <Routes>
         <Route path="/login" element={<SignIn />} />

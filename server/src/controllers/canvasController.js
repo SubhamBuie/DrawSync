@@ -15,7 +15,7 @@ export async function createCanvas(req, res) {
 
 export async function listCanvases(req, res) {
   try {
-    // Return all canvases for simplicity so new users can discover and join
+    
     const canvases = await Canvas.find({}).sort({ updatedAt: -1 });
     res.json(canvases);
   } catch (err) {

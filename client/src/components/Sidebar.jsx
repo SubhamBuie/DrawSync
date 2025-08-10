@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Box, Button, Divider, Drawer, List, ListItem, ListItemButton, ListItemText, TextField, Typography, IconButton, Tooltip } from '@mui/material'
 import AddIcon from '@mui/icons-material/Add'
-// import MenuIcon from '@mui/icons-material/Menu'
+
 import { useAtom } from 'jotai'
 import { sidebarOpenAtom } from '../lib/uiState'
 import { CanvasAPI } from '../lib/api'

@@ -3,7 +3,7 @@ import Canvas from '../models/Canvas.js';
 import User from '../models/User.js';
 
 const roomName = (canvasId) => `canvas_${canvasId}`;
-const roomUsers = new Map(); // room -> Map(userId -> { _id, fullName })
+const roomUsers = new Map();
 
 export function registerSocketHandlers(io) {
   io.on('connection', (socket) => {
@@ -14,7 +14,7 @@ export function registerSocketHandlers(io) {
       try {
         if (userId) {
           await Canvas.findByIdAndUpdate(canvasId, { $addToSet: { participants: userId } });
-          // presence tracking
+          
           const user = await User.findById(userId).select('fullName');
           const room = roomName(canvasId);
           if (!roomUsers.has(room)) roomUsers.set(room, new Map());
@@ -25,7 +25,7 @@ export function registerSocketHandlers(io) {
     });
 
     socket.on('draw-stroke', async ({ canvasId, stroke }) => {
-      // Broadcast to others in the room
+      
       socket.to(roomName(canvasId)).emit('draw-stroke', { stroke });
       try {
         await Canvas.findByIdAndUpdate(canvasId, { $push: { strokes: stroke } });

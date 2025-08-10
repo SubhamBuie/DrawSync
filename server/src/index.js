@@ -20,12 +20,10 @@ const io = new Server(server, {
   },
 });
 
-// Middlewares
 app.use(cors({ origin: process.env.CLIENT_ORIGIN || 'http://localhost:5173', credentials: true }));
 app.use(express.json({ limit: '2mb' }));
 app.use(cookieParser());
 
-// Routes
 app.use('/api/auth', authRoutes);
 app.use('/api/canvas', canvasRoutes);
 
@@ -33,10 +31,8 @@ app.get('/', (_req, res) => {
   res.json({ status: 'DrawSync API running' });
 });
 
-// Socket handlers
 registerSocketHandlers(io);
 
-// DB and server start
 const MONGO_URI = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/drawsync';
 const PORT = process.env.PORT || 4000;
 

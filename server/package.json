@@ -9,9 +9,9 @@
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
-  "author": "",
+  "author": "Subham Malgope",
   "license": "ISC",
-  "description": "",
+  "description": "A real-time collaborative whiteboard application with integrated chat functionality. DrawSync enables multiple users to draw together on shared canvases while communicating through a built-in chat system.",
   "dependencies": {
     "bcryptjs": "^3.0.2",
     "cookie-parser": "^1.4.7",

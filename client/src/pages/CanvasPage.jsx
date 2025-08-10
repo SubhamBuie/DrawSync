@@ -27,7 +27,7 @@ export default function CanvasPage() {
   }, [id])
 
   useEffect(() => {
-    // presence listener
+    
     const off = onPresence((users) => setOnlineUsers(users))
     return off
   }, [])
@@ -35,7 +35,7 @@ export default function CanvasPage() {
   const logout = () => { clearAuth(); navigate('/login') }
   const clearAll = () => getSocket().emit('clear-canvas', { canvasId: id })
 
-  // unread counter via global socket listener
+  
   useEffect(() => {
     const s = getSocket()
     const onMsg = () => {

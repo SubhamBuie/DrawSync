@@ -54,7 +54,7 @@ export default function CanvasBoard({ canvasId, initialStrokes = [], onClear }) 
   }, [strokes])
 
   useEffect(() => {
-    // make canvas fill its container responsively
+    
     const resize = () => {
       const el = canvasRef.current
       if (!el) return
@@ -113,7 +113,7 @@ export default function CanvasBoard({ canvasId, initialStrokes = [], onClear }) 
     setCurrentStroke({ points: [], color, width, user: null })
   }
 
-  // Undo and Clear removed per request
+  
 
   return (
     <Box sx={{ position: 'relative', width: '100%', height: '100%' }}>
